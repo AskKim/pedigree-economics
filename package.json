@@ -1,6 +1,6 @@
 {
   "name": "@askkim/pedigree-economics",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": false,
   "description": "Economics ledger, profit/loss summaries, feed cost rollups, and margin analysis plugin for The Free Pedigree Project.",
   "license": "AGPL-3.0-or-later",
@@ -25,7 +25,11 @@
       "types": "./dist/pluginManifest.d.ts",
       "import": "./dist/pluginManifest.js"
     },
-    "./source/*": "./src/plugin/*"
+    "./source/*": "./src/plugin/*",
+    "./economicsLedger": {
+      "types": "./src/economicsLedger.ts",
+      "import": "./src/economicsLedger.ts"
+    }
   },
   "files": [
     "dist",
