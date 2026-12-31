@@ -1,6 +1,6 @@
 {
   "name": "@askkim/pedigree-economics",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "private": false,
   "description": "Economics ledger, profit/loss summaries, feed cost rollups, and margin analysis plugin for The Free Pedigree Project.",
   "license": "AGPL-3.0-or-later",
@@ -29,6 +29,22 @@
     "./economicsLedger": {
       "types": "./src/economicsLedger.ts",
       "import": "./src/economicsLedger.ts"
+    },
+    "./EconomicsLedgerScreen": {
+      "types": "./src/EconomicsLedgerScreen.tsx",
+      "import": "./src/EconomicsLedgerScreen.tsx"
+    },
+    "./economics/ledgerDrafts": {
+      "types": "./src/economics/ledgerDrafts.ts",
+      "import": "./src/economics/ledgerDrafts.ts"
+    },
+    "./economics/EconomicsHeaderBar": {
+      "types": "./src/economics/EconomicsHeaderBar.tsx",
+      "import": "./src/economics/EconomicsHeaderBar.tsx"
+    },
+    "./economics/EconomicsModals": {
+      "types": "./src/economics/EconomicsModals.tsx",
+      "import": "./src/economics/EconomicsModals.tsx"
     }
   },
   "files": [
@@ -51,7 +67,8 @@
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "lucide-react": ">=0.400.0",
-    "@askkim/pedigree-host": ">=0.1.0-alpha.1"
+    "@askkim/pedigree-host": ">=0.1.0-alpha.11",
+    "@askkim/offline-pwa-engine": ">=0.1.0-alpha.5"
   },
   "devDependencies": {
     "typescript": "^5.8.3"
