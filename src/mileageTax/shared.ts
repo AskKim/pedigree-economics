@@ -7,8 +7,37 @@
  *
  * Defines `MileageTaxPanelProps`, `MileageFormState`, `makeEmptyForm` and `logToFormState`.
  */
-import type { Animal as _HostAnimal, LedgerEntry as _HostLedgerEntry, MileageLog as _HostMileageLog, ProcessingRecord as _HostProcessingRecord, ProjectBook as _HostProjectBook, SpeciesProfile as _HostSpeciesProfile } from '@askkim/pedigree-host/domain/models';
-type ActiveSpeciesData = { speciesProfile: _HostSpeciesProfile; animals: _HostAnimal[]; activeAnimals: _HostAnimal[]; herdById: Map<string, _HostAnimal>; ledgerEntries: _HostLedgerEntry[]; processingRecords: _HostProcessingRecord[]; projectBooks: _HostProjectBook[]; mileageLogs: _HostMileageLog[]; };
+import type {
+  Animal as _HostAnimal,
+  AnimalPhoto as _HostAnimalPhoto,
+  BreedingRecord as _HostBreedingRecord,
+  CareLog as _HostCareLog,
+  ClientContact as _HostClientContact,
+  FeedAllocation as _HostFeedAllocation,
+  FeedBatch as _HostFeedBatch,
+  LedgerEntry as _HostLedgerEntry,
+  MileageLog as _HostMileageLog,
+  ProcessingLog as _HostProcessingLog,
+  ShowEvent as _HostShowEvent,
+  SpeciesProfile as _HostSpeciesProfile,
+  YouthProjectBook as _HostYouthProjectBook,
+} from '@askkim/pedigree-host/domain/models';
+type ActiveSpeciesData = {
+  speciesProfile: _HostSpeciesProfile;
+  animals: _HostAnimal[];
+  herdById: Map<string, _HostAnimal>;
+  breedings: _HostBreedingRecord[];
+  feedBatches: _HostFeedBatch[];
+  feedAllocations: _HostFeedAllocation[];
+  ledgerEntries: _HostLedgerEntry[];
+  processingLogs: _HostProcessingLog[];
+  youthProjectBooks: _HostYouthProjectBook[];
+  animalPhotos: _HostAnimalPhoto[];
+  careLogs: _HostCareLog[];
+  mileageLogs: _HostMileageLog[];
+  shows: _HostShowEvent[];
+  clientContacts: _HostClientContact[];
+};
 import {
   WorkspaceSettings,
   DEFAULT_IRS_MILEAGE_RATE_CENTS,

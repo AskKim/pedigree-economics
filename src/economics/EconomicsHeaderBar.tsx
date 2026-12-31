@@ -87,8 +87,8 @@ interface EconomicsHeaderBarProps extends Youth4hBooksProps, YouthFfaBooksProps 
   setProjectModalOpen: Dispatch<SetStateAction<boolean>>;
   speciesProfile: SpeciesProfile;
   youthProjectBooks: YouthProjectBook[];
-  activeData: import('../../hooks/workspaceStore/storeFacades').ActiveSpeciesData;
-  settings: import('../../domain/models').WorkspaceSettings;
+  activeData: { youthProjectBooks: YouthProjectBook[]; mileageLogs: readonly unknown[]; };
+  settings: import('@askkim/pedigree-host/domain/models').WorkspaceSettings;
   onBackToHub: () => void;
 }
 

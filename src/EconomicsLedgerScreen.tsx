@@ -64,11 +64,13 @@ import type {
   AnimalPhoto as _HostAnimalPhoto,
   BreedingRecord as _HostBreedingRecord,
   CareLog as _HostCareLog,
+  ClientContact as _HostClientContact,
   FeedAllocation as _HostFeedAllocation,
   FeedBatch as _HostFeedBatch,
   LedgerEntry as _HostLedgerEntry,
   MileageLog as _HostMileageLog,
   ProcessingLog as _HostProcessingLog,
+  ShowEvent as _HostShowEvent,
   SpeciesProfile as _HostSpeciesProfile,
   YouthProjectBook as _HostYouthProjectBook,
 } from '@askkim/pedigree-host/domain/models';
@@ -85,6 +87,8 @@ type ActiveSpeciesData = {
   animalPhotos: _HostAnimalPhoto[];
   careLogs: _HostCareLog[];
   mileageLogs: _HostMileageLog[];
+  shows: _HostShowEvent[];
+  clientContacts: _HostClientContact[];
 };
 import { useTabListKeyboard } from './shared/useTabListKeyboard';
 import { usePedigreeHostUi } from '@askkim/pedigree-host/ui';
@@ -115,7 +119,7 @@ interface EconomicsLedgerScreenProps {
   ) => Promise<string | null> | Promise<boolean> | void;
   onDeleteMileageLog?: (id: string) => Promise<void> | void;
   onLoadFullReceiptPhoto?: (entryId: string) => Promise<string | null>;
-  optimizeImageFile?: (file: File, profile: 'compact') => Promise<{ dataUrl: string; byteLength: number; mimeType?: string; width?: number; height?: number; originalBytes?: number; optimizedBytes?: number }>;
+  optimizeImageFile?: (file: File, profile: 'compact') => Promise<{ dataUrl: string; thumbnailDataUrl: string; storedBytes: number; originalFileName?: string; mimeType?: string; width?: number; height?: number; originalBytes?: number; savingsPercent?: number }>;
 }
 
 type LedgerTypeFilter = 'all' | 'expense' | 'income';

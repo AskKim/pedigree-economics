@@ -40,11 +40,13 @@ import type {
   AnimalPhoto as _HostAnimalPhoto,
   BreedingRecord as _HostBreedingRecord,
   CareLog as _HostCareLog,
+  ClientContact as _HostClientContact,
   FeedAllocation as _HostFeedAllocation,
   FeedBatch as _HostFeedBatch,
   LedgerEntry as _HostLedgerEntry,
   MileageLog as _HostMileageLog,
   ProcessingLog as _HostProcessingLog,
+  ShowEvent as _HostShowEvent,
   SpeciesProfile as _HostSpeciesProfile,
   YouthProjectBook as _HostYouthProjectBook,
 } from '@askkim/pedigree-host/domain/models';
@@ -61,6 +63,8 @@ type ActiveSpeciesData = {
   animalPhotos: _HostAnimalPhoto[];
   careLogs: _HostCareLog[];
   mileageLogs: _HostMileageLog[];
+  shows: _HostShowEvent[];
+  clientContacts: _HostClientContact[];
 };
 import {
   MileageTaxPanelProps,

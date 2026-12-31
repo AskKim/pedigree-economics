@@ -21,6 +21,7 @@ export function ReceiptLightboxModal({
   model: EconomicsModalsModel;
   entry: LedgerEntry;
 }) {
+  const { DialogShell } = usePedigreeHostUi();
   const { closeLightbox, currencyCode, lightboxDialogRef, lightboxReceiptPreview } = model;
   return (
   <DialogShell

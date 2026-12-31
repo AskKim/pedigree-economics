@@ -78,7 +78,7 @@ interface ProjectsTabProps extends Youth4hBooksProps, YouthFfaBooksProps {
   setProjectModalOpen: Dispatch<SetStateAction<boolean>>;
   setReportPreview: Dispatch<SetStateAction<{ title: string; filename: string; htmlContent: string; } | null>>;
   speciesProfile: SpeciesProfile;
-  settings: import('../../domain/models').WorkspaceSettings;
+  settings: import('@askkim/pedigree-host/domain/models').WorkspaceSettings;
   animalPhotos?: readonly AnimalPhoto[];
   careLogs?: readonly CareLog[];
   onDeleteYouthProjectBook: (id: string) => Promise<void> | void;
