@@ -6,19 +6,20 @@
  * PART 2 — FOR AI / DEVELOPERS:
  *
  * Youth project book modal part split out of `EconomicsModals.tsx`; body, labels and handlers
- * are unchanged.
+ * are unchanged. On 2027-01-01 (T5-07a) it takes the narrow `YouthProjectBookModalViewModel` so the
+ * standalone youth books screen can render it on its own.
  */
 import { Check, X } from 'lucide-react';
 import { YOUTH_ORG_OPTIONS } from '@askkim/pedigree-host/domain/models';
 import type { YouthOrgType } from '@askkim/pedigree-host/domain/models';
 import { usePedigreeHostUi } from '@askkim/pedigree-host/ui';
-import type { EconomicsModalsModel } from './useEconomicsModals';
+import type { YouthProjectBookModalViewModel } from './shared';
 import {
   ERROR_BOX, FIELD, FIELD_GRID, FIELD_NOTES, FIELD_WIDE, INPUT, INPUT_DATE,
   MODAL_FOOTER, MODAL_FORM, MODAL_HEADER, MODAL_TITLE, OVERLAY_60, TEXTAREA,
 } from './shared';
 
-export function ProjectBookModal({ model }: { model: EconomicsModalsModel }) {
+export function ProjectBookModal({ model }: { model: YouthProjectBookModalViewModel }) {
   const { DialogShell } = usePedigreeHostUi();
   const {
     animals, closeProject, currencyCode, handleSubmitProject, patchProjectDraft,

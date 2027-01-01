@@ -32,12 +32,10 @@ import type {
   EconomicsTab,
   LedgerFormDraft,
   ProcessingFormDraft,
-  YouthProjectFormDraft,
 } from './ledgerDrafts';
 import {
   makeEmptyLedgerDraft,
   makeEmptyProcessingDraft,
-  makeEmptyProjectDraft,
 } from './ledgerDrafts';
 
 import type { Dispatch, KeyboardEvent, SetStateAction } from 'react';
@@ -82,19 +80,16 @@ interface EconomicsHeaderBarProps extends Youth4hBooksProps, YouthFfaBooksProps 
   setProcDraft: Dispatch<SetStateAction<ProcessingFormDraft>>;
   setProcError: Dispatch<SetStateAction<string | null>>;
   setProcModalOpen: Dispatch<SetStateAction<boolean>>;
-  setProjectDraft: Dispatch<SetStateAction<YouthProjectFormDraft>>;
-  setProjectError: Dispatch<SetStateAction<string | null>>;
-  setProjectModalOpen: Dispatch<SetStateAction<boolean>>;
+  onNewProjectBook: () => void;
   speciesProfile: SpeciesProfile;
   youthProjectBooks: YouthProjectBook[];
   activeData: { youthProjectBooks: YouthProjectBook[]; mileageLogs: readonly unknown[]; };
-  settings: import('@askkim/pedigree-host/domain/models').WorkspaceSettings;
   onBackToHub: () => void;
 }
 
 export function EconomicsHeaderBar({
   activeData,
-  settings,
+  onNewProjectBook,
   onBackToHub,
   actionNotice,
   activeTab,
@@ -111,9 +106,6 @@ export function EconomicsHeaderBar({
   setProcDraft,
   setProcError,
   setProcModalOpen,
-  setProjectDraft,
-  setProjectError,
-  setProjectModalOpen,
   speciesProfile,
   youthProjectBooks,
   youth4hBooksEnabled,
@@ -223,13 +215,7 @@ export function EconomicsHeaderBar({
     {activeTab === 'youth' && youthBooksEnabled && (
       <button
         type="button"
-        onClick={() => {
-          setProjectDraft(
-            makeEmptyProjectDraft(settings.breederName || '', youth4hEnabled ? '4-H' : 'FFA')
-          );
-          setProjectError(null);
-          setProjectModalOpen(true);
-        }}
+        onClick={() => onNewProjectBook()}
         className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--workspace-sage)] text-[var(--workspace-on-sage)] text-xs font-semibold hover:opacity-95 inline-flex items-center gap-1.5"
       >
         <Plus className="w-4 h-4" aria-hidden="true" />

@@ -35,7 +35,6 @@ interface EconomicsModalsProps extends Youth4hBooksProps, YouthFfaBooksProps {
   handleReceiptFileChange: (e: ChangeEvent<HTMLInputElement, Element>) => Promise<void>;
   handleSubmitLedger: (e: FormEvent<Element>) => Promise<void>;
   handleSubmitProcessing: (e: FormEvent<Element>) => Promise<void>;
-  handleSubmitProject: (e: FormEvent<Element>) => Promise<void>;
   hydratedLightboxReceipt: { entryId: string; dataUrl: string; } | null;
   ledgerDialogRef: RefObject<HTMLDivElement | null>;
   ledgerDraft: LedgerFormDraft;
@@ -49,28 +48,37 @@ interface EconomicsModalsProps extends Youth4hBooksProps, YouthFfaBooksProps {
   procError: string | null;
   procModalOpen: boolean;
   procSubmitLock: ReturnType<typeof useAsyncSubmitLock>;
-  projectDialogRef: RefObject<HTMLDivElement | null>;
-  projectDraft: YouthProjectFormDraft;
-  projectError: string | null;
-  projectModalOpen: boolean;
-  projectSubmitLock: ReturnType<typeof useAsyncSubmitLock>;
   receiptBusy: boolean;
   receiptInputRef: RefObject<HTMLInputElement | null>;
-  reportPreview: { title: string; filename: string; htmlContent: string; } | null;
   setLedgerDraft: Dispatch<SetStateAction<LedgerFormDraft>>;
   setLedgerModalOpen: Dispatch<SetStateAction<boolean>>;
   setLightboxEntry: Dispatch<SetStateAction<LedgerEntry | null>>;
   setProcDraft: Dispatch<SetStateAction<ProcessingFormDraft>>;
   setProcModalOpen: Dispatch<SetStateAction<boolean>>;
-  setProjectDraft: Dispatch<SetStateAction<YouthProjectFormDraft>>;
-  setProjectModalOpen: Dispatch<SetStateAction<boolean>>;
-  setReportPreview: Dispatch<SetStateAction<{ title: string; filename: string; htmlContent: string; } | null>>;
   speciesProfile: SpeciesProfile;
   weightUnit: WeightUnit;
   youthProjectBooks: YouthProjectBook[];
 }
 
 export type { EconomicsModalsProps };
+
+export interface YouthProjectBookModalViewModel {
+  animals: Animal[];
+  closeProject: () => void;
+  currencyCode: string;
+  handleSubmitProject: (e: FormEvent<Element>) => Promise<void>;
+  patchProjectDraft: (patch: Partial<YouthProjectFormDraft>) => void;
+  projectDialogRef: RefObject<HTMLDivElement | null>;
+  projectDraft: YouthProjectFormDraft;
+  projectError: string | null;
+  projectOrgFieldLabel: string;
+  projectSubmitLock: ReturnType<typeof useAsyncSubmitLock>;
+  speciesProfile: SpeciesProfile;
+  toggleProjectAnimal: (animalId: string, checked: boolean) => void;
+  youthBooksLabel: string;
+  youth4hBooksEnabled: boolean;
+  youthFfaBooksEnabled: boolean;
+}
 
 export const OVERLAY_60 = 'fixed inset-0 kb-overlay z-(--z-modal) bg-black/60 backdrop-blur-xs flex items-center justify-center';
 export const OVERLAY_75 = 'fixed inset-0 kb-overlay z-(--z-modal) bg-black/75 flex items-center justify-center';
