@@ -56,6 +56,6 @@ export interface LedgerTabProps {
   setLightboxEntry: Dispatch<SetStateAction<LedgerEntry | null>>;
   setMarginSubTab: Dispatch<SetStateAction<"animals" | "litters">>;
   speciesProfile: SpeciesProfile;
-  onOpenAnimal: (animalId: string) => void;
+  onOpenAnimal?: (animalId: string) => void;
   onDeleteLedgerEntry: (id: string) => Promise<void> | void;
 }

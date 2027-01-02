@@ -129,16 +129,19 @@ export function LedgerTable(props: LedgerTabProps) {
                 <div className="text-[11px] text-[var(--workspace-muted)] flex flex-wrap items-center gap-x-3 gap-y-0.5">
                   <span>{formatReadableDate(entry.dateIso)}</span>
                   {entry.vendorOrParty && <span className="privacy-sensitive">Party: {entry.vendorOrParty}</span>}
-                  {linkedAnimal && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenAnimal(linkedAnimal.id)}
-                      className="underline text-[var(--workspace-sage)] inline-flex items-center gap-0.5"
-                    >
-                      {linkedAnimal.name}
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                    </button>
-                  )}
+                  {linkedAnimal &&
+                    (onOpenAnimal ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenAnimal(linkedAnimal.id)}
+                        className="underline text-[var(--workspace-sage)] inline-flex items-center gap-0.5"
+                      >
+                        {linkedAnimal.name}
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <span>{linkedAnimal.name}</span>
+                    ))}
                   {linkedBreedingLabel && <span>Litter: {linkedBreedingLabel}</span>}
                 </div>
 

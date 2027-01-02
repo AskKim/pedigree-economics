@@ -99,7 +99,7 @@ interface EconomicsLedgerScreenProps {
   activeData: ActiveSpeciesData;
   settings: WorkspaceSettings;
   onBackToHub: () => void;
-  onOpenAnimal: (animalId: string) => void;
+  onOpenAnimal?: (animalId: string) => void;
   onSaveLedgerEntry: (
     draft: Omit<LedgerEntry, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }
   ) => Promise<boolean>;

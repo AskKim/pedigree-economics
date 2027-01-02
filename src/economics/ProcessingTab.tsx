@@ -62,7 +62,7 @@ interface ProcessingTabProps {
   setProcStatusFilter: Dispatch<SetStateAction<"all" | ProcessingStatus>>;
   speciesProfile: SpeciesProfile;
   weightUnit: WeightUnit;
-  onOpenAnimal: (animalId: string) => void;
+  onOpenAnimal?: (animalId: string) => void;
   onDeleteProcessingLog: (id: string) => Promise<void> | void;
 }
 
@@ -358,13 +358,17 @@ export function ProcessingTab({
                       <span>Dressed: {formatWeight(log.dressedWeightGrams, weightUnit)}</span>
                     )}
                     {linkedAnimal && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenAnimal(linkedAnimal.id)}
-                        className="underline text-[var(--workspace-sage)]"
-                      >
-                        {linkedAnimal.name}
-                      </button>
+                      onOpenAnimal ? (
+                        <button
+                          type="button"
+                          onClick={() => onOpenAnimal(linkedAnimal.id)}
+                          className="underline text-[var(--workspace-sage)]"
+                        >
+                          {linkedAnimal.name}
+                        </button>
+                      ) : (
+                        <span>{linkedAnimal.name}</span>
+                      )
                     )}
                   </div>
 

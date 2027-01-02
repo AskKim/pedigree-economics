@@ -150,14 +150,21 @@ export function LedgerMargins(props: LedgerTabProps) {
               {animalMargins.map((row) => (
                 <tr key={row.animal.id}>
                   <td className="py-2.5 pr-3">
-                    <button
-                      type="button"
-                      onClick={() => onOpenAnimal(row.animal.id)}
-                      className="font-semibold text-[var(--workspace-sage)] underline inline-flex items-center gap-1"
-                    >
-                      {row.animal.name}
-                      {row.animal.tattoo ? ` (${row.animal.tattoo})` : ''}
-                    </button>
+                    {onOpenAnimal ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenAnimal(row.animal.id)}
+                        className="font-semibold text-[var(--workspace-sage)] underline inline-flex items-center gap-1"
+                      >
+                        {row.animal.name}
+                        {row.animal.tattoo ? ` (${row.animal.tattoo})` : ''}
+                      </button>
+                    ) : (
+                      <span className="font-semibold">
+                        {row.animal.name}
+                        {row.animal.tattoo ? ` (${row.animal.tattoo})` : ''}
+                      </span>
+                    )}
                   </td>
                   <td className="py-2.5 px-2 text-right font-mono tabular-nums">
                     <span className="privacy-sensitive">
